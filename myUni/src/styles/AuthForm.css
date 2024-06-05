@@ -1,0 +1,32 @@
+.auth-form-container {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 16px;
+  max-width: 400px;
+  margin: auto;
+  background-color: #fff;
+}
+
+.auth-form-heading {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.auth-form-divider {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.divider-text {
+  padding: 0 10px;
+  background: #fff;
+  z-index: 1;
+}
+
+.auth-form-footer {
+  text-align: center;
+  margin-top: 8px;
+}
