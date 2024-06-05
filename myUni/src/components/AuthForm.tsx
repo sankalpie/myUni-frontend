@@ -1,12 +1,11 @@
 import { Box, Button, Input, VStack, Heading, HStack, Text, Divider, Image, FormControl, FormLabel, InputGroup, InputRightElement, IconButton } from '@chakra-ui/react';
 import {ViewIcon, ViewOffIcon} from "@chakra-ui/icons";
-import { useState } from 'react';
+import { useState, FormEvent } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import "../styles/AuthForm.css";
 import gicon from "../assets/Google__G__logo.svg.png";
 import { Link as RouterLink } from 'react-router-dom';
 import useTogglePassword from '../hooks/useTogglePassword';
-
 interface AuthFormProps {
     isLogin?: boolean;
 }
@@ -19,12 +18,12 @@ const AuthForm = ({ isLogin }: AuthFormProps) => {
     const [lastName, setLastName] = useState('');
     const { showPassword, togglePasswordVisibility } = useTogglePassword();
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = (e: FormEvent) => {
         e.preventDefault();
         if (isLogin) {
-            login(email, password);
+            login({email, password});
         } else {
-            register(firstName, lastName, email, password);
+            register({firstName, lastName, email, password});
         }
     };
 
