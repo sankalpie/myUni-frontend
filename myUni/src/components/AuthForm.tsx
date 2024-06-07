@@ -1,11 +1,12 @@
 import { Box, Button, Input, VStack, Heading, HStack, Text, Divider, Image, FormControl, FormLabel, InputGroup, InputRightElement, IconButton } from '@chakra-ui/react';
-import {ViewIcon, ViewOffIcon} from "@chakra-ui/icons";
+import { ViewIcon, ViewOffIcon } from "@chakra-ui/icons";
 import { useState, FormEvent } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import "../styles/AuthForm.css";
 import gicon from "../assets/Google__G__logo.svg.png";
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import useTogglePassword from '../hooks/useTogglePassword';
+
 interface AuthFormProps {
     isLogin?: boolean;
 }
@@ -16,17 +17,18 @@ const AuthForm = ({ isLogin }: AuthFormProps) => {
     const [password, setPassword] = useState('');
     const [firstName, setFirstName] = useState('');
     const [lastName, setLastName] = useState('');
-    const { showPassword, togglePasswordVisibility } = useTogglePassword();
+    // by default it will allow only 1 field
+    const { visibilities, toggleVisibility } = useTogglePassword();
+    const navigate = useNavigate();
 
     const handleSubmit = (e: FormEvent) => {
         e.preventDefault();
         if (isLogin) {
-            login({email, password});
+            login({ email, password });
         } else {
-            register({firstName, lastName, email, password});
+            register({ firstName, lastName, email, password });
         }
     };
-
 
     return (
         <Box className='auth-form-container' as="form" onSubmit={handleSubmit} mt={5} mb={10} mr={5} ml={5} w={[300, 400, 500]}>
@@ -79,21 +81,26 @@ const AuthForm = ({ isLogin }: AuthFormProps) => {
                     <InputGroup>
                         <Input
                             placeholder="Enter Password"
-                            type={showPassword ? 'text' : 'password'}
+                            type={visibilities[0] ? 'text' : 'password'}
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                         />
                         <InputRightElement>
                             <IconButton
-                                aria-label={showPassword ? "Hide password" : "Show password"}
-                                icon={showPassword ? <ViewOffIcon /> : <ViewIcon />}
-                                onClick={togglePasswordVisibility}
+                                aria-label={visibilities[0] ? "Hide password" : "Show password"}
+                                icon={visibilities[0] ? <ViewOffIcon /> : <ViewIcon />}
+                                onClick={()=>toggleVisibility(0)}
                                 variant="ghost"
                             />
                         </InputRightElement>
                     </InputGroup>
                 </FormControl>
                 <Button type="submit" colorScheme='blue' width="100%">{isLogin ? 'Login' : 'Register'}</Button>
+                {isLogin && (
+                    <Button variant="link" colorScheme='blue' onClick={() => navigate('/forgot-password')}>
+                        Forgot Password?
+                    </Button>
+                )}
                 <Text className="auth-form-footer">
                     {isLogin ?
                         (<>
