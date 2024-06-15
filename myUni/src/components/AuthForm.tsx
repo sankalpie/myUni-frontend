@@ -7,6 +7,9 @@ import gicon from "../assets/Google__G__logo.svg.png";
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import useTogglePassword from '../hooks/useTogglePassword';
 
+//import for lingui
+import { Trans } from '@lingui/macro';
+
 interface AuthFormProps {
     isLogin?: boolean;
 }
@@ -17,7 +20,7 @@ const AuthForm = ({ isLogin }: AuthFormProps) => {
     const [password, setPassword] = useState('');
     const [firstName, setFirstName] = useState('');
     const [lastName, setLastName] = useState('');
-    // by default it will allow only 1 field
+    // by default it will allow only 1 password field
     const { visibilities, toggleVisibility } = useTogglePassword();
     const navigate = useNavigate();
 
@@ -33,7 +36,7 @@ const AuthForm = ({ isLogin }: AuthFormProps) => {
     return (
         <Box className='auth-form-container' as="form" onSubmit={handleSubmit} mt={5} mb={10} mr={5} ml={5} w={[300, 400, 500]}>
             <VStack spacing={4}>
-                <Heading className='auth-form-heading'>{isLogin ? 'Sign In' : 'Create an Account'}</Heading>
+                <Heading className='auth-form-heading'>{isLogin ? <Trans>Sign In</Trans> : <Trans>Create an Account</Trans> }</Heading>
                 <Button
                     as="a"
                     href="http://localhost:3000/auth/google"
@@ -89,7 +92,7 @@ const AuthForm = ({ isLogin }: AuthFormProps) => {
                             <IconButton
                                 aria-label={visibilities[0] ? "Hide password" : "Show password"}
                                 icon={visibilities[0] ? <ViewOffIcon /> : <ViewIcon />}
-                                onClick={()=>toggleVisibility(0)}
+                                onClick={() => toggleVisibility(0)}
                                 variant="ghost"
                             />
                         </InputRightElement>
